@@ -102,6 +102,34 @@ describe("toggleDefaultHighlight", () => {
   });
 });
 
+describe("text that cannot carry a highlight", () => {
+  // Inline code excludes every other mark, so a highlight can never be added
+  // to it. A selection whose highlightable text is all highlighted counts as
+  // highlighted (Tiptap's isActive semantics, same as Bold/Italic): the
+  // toggle removes the highlight rather than "applying" Yellow to code.
+  const content = `<p><mark data-color="#98d8f2">Hello</mark><code>x</code></p>`;
+
+  it("treats the selection as highlighted and removes the highlight", () => {
+    const ed = createEditor(content);
+    ed.commands.setTextSelection({ from: 1, to: 7 });
+    expect(ed.isActive("highlight")).toBe(true);
+
+    ed.commands.toggleDefaultHighlight();
+    expect(highlightMarks(ed)).toEqual([]);
+  });
+
+  it("never adds a highlight to inline code", () => {
+    const ed = createEditor(content);
+    ed.chain()
+      .setTextSelection({ from: 1, to: 7 })
+      .toggleDefaultHighlight()
+      .toggleDefaultHighlight()
+      .run();
+
+    expect(highlightedRuns(ed)).toEqual([["Hello", YELLOW]]);
+  });
+});
+
 describe("Mod-Shift-H", () => {
   function pressShortcut(ed: Editor) {
     ed.view.someProp("handleKeyDown", (handler) =>
