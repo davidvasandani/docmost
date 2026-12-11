@@ -208,6 +208,7 @@ describe("controls that can't apply to the selection", () => {
     "Bullet List",
     "Numbered List",
     "To-do List",
+    "Highlight",
     "Text color",
     "Text align",
     "Insert media",
@@ -322,6 +323,7 @@ describe("controls that can't apply to the selection", () => {
       buttonStates(toolbar, [
         "Bold",
         "Bullet List",
+        "Highlight",
         "Text color",
         "Text align",
         "Mention",
@@ -330,6 +332,7 @@ describe("controls that can't apply to the selection", () => {
     ).toEqual({
       Bold: true,
       "Bullet List": true,
+      Highlight: true,
       "Text color": true,
       "Text align": true,
       Mention: true,

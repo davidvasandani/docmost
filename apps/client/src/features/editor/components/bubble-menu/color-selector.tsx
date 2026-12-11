@@ -12,7 +12,7 @@ import {
 import type { Editor } from "@tiptap/react";
 import { useEditorState } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
-import { isEditorReady } from "@docmost/editor-ext";
+import { DEFAULT_HIGHLIGHT_COLOR, isEditorReady } from "@docmost/editor-ext";
 import clsx from "clsx";
 import classes from "./bubble-menu.module.css";
 
@@ -95,7 +95,7 @@ const HIGHLIGHT_COLORS: BubbleColorMenuItem[] = [
   },
   {
     name: "Yellow",
-    color: "#faf594",
+    color: DEFAULT_HIGHLIGHT_COLOR,
   },
   {
     name: "Orange",
