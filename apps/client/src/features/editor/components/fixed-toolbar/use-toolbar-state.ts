@@ -1,5 +1,6 @@
 import type { Editor } from "@tiptap/react";
 import { useEditorState } from "@tiptap/react";
+import { DEFAULT_HIGHLIGHT_COLOR } from "@docmost/editor-ext";
 import { canInsertAtSelection } from "./fixed-toolbar.utils";
 
 export interface ToolbarState {
@@ -20,6 +21,7 @@ export interface ToolbarState {
   canOrderedList: boolean;
   canTaskList: boolean;
   canColor: boolean;
+  canHighlight: boolean;
   canAlign: boolean;
   canMention: boolean;
   canEmoji: boolean;
@@ -71,6 +73,7 @@ export function useToolbarState(editor: Editor | null): ToolbarState | null {
         canColor:
           can("setColor", "#000000") ||
           can("setHighlight", { color: "#000000" }),
+        canHighlight: can("setHighlight", { color: DEFAULT_HIGHLIGHT_COLOR }),
         canAlign: can("setTextAlign", "left"),
         canMention: canInsertAtSelection(state, "mention"),
         canEmoji: canInsertAtSelection(state, "text"),

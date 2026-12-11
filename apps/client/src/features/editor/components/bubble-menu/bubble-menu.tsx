@@ -16,6 +16,7 @@ import clsx from "clsx";
 import classes from "./bubble-menu.module.css";
 import { ActionIcon, Button, rem, Tooltip } from "@mantine/core";
 import { ColorSelector } from "./color-selector";
+import { HighlightButton } from "./highlight-button";
 import { NodeSelector } from "./node-selector";
 import { TextAlignmentSelector } from "./text-alignment-selector";
 import {
@@ -250,6 +251,12 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
                 </ActionIcon>
               </Tooltip>
             ))}
+
+            <HighlightButton
+              editor={props.editor}
+              className={classes.control}
+              activeClassName={classes.active}
+            />
 
             <ColorSelector
               editor={props.editor}

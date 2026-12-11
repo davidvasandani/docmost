@@ -1,6 +1,8 @@
 import { FC, useEffect, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { ColorSelector } from "@/features/editor/components/bubble-menu/color-selector";
+import { HighlightButton } from "@/features/editor/components/bubble-menu/highlight-button";
+import classes from "../fixed-toolbar.module.css";
 import type { ToolbarState } from "../use-toolbar-state";
 
 interface Props {
@@ -21,12 +23,21 @@ export const ColorGroup: FC<Props> = ({ editor, state }) => {
   }, [isOpen]);
 
   return (
-    <ColorSelector
-      editor={editor}
-      isOpen={isOpen}
-      setIsOpen={setIsOpen}
-      disabled={state?.canColor === false}
-      tooltipWithinPortal
-    />
+    <>
+      <HighlightButton
+        editor={editor}
+        variant="subtle"
+        activeClassName={classes.active}
+        disabled={state?.canHighlight === false}
+        tooltipWithinPortal
+      />
+      <ColorSelector
+        editor={editor}
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        disabled={state?.canColor === false}
+        tooltipWithinPortal
+      />
+    </>
   );
 };
