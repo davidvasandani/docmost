@@ -18,7 +18,7 @@
 
 ## Input and paste rules
 
-`==text==` produces `highlight{color:"#faf594", colorName:"yellow"}`.
+`==text==` produces `highlight{color:"#faf594", colorName:"yellow"}`. This applies to the typing rule, and to the paste rule where Tiptap runs it. The plain-text Markdown clipboard path is not covered (see research.md, Decision 5).
 
 ## Unchanged
 

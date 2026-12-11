@@ -92,6 +92,7 @@ Make highlighting a first-class, one-click formatting action:
 - AC5: `Mod-Shift-H` toggles the default highlight. It removes any
   palette-colored highlight.
 - AC6: Typing `==word==` produces a Yellow palette highlight, not a
-  colorless `<mark>`.
+  colorless `<mark>`. Plain-text Markdown paste of `==word==` is a
+  pre-existing gap and out of scope (research.md, Decision 5).
 - AC7: Existing tests pass. New unit tests cover AC1–AC3 and AC5–AC6.
   Client typecheck and build pass.

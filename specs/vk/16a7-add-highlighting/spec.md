@@ -128,8 +128,12 @@ No open questions remain.
 - **FR-005**: The button MUST reflect the selection's highlight state with a
   pressed or active indication.
 - **FR-006**: Mod-Shift-H MUST behave the same as the button.
-- **FR-007**: The `==text==` typing and paste shortcuts MUST produce the
-  Yellow palette highlight.
+- **FR-007**: The `==text==` typing shortcut, and Tiptap's `==text==` paste
+  rule wherever it runs, MUST produce the Yellow palette highlight.
+  *Out of scope:* pasting plain-text Markdown goes through Docmost's
+  Markdown clipboard converter, which has no `==` syntax. It already leaves
+  `==text==` literal on `main`. Adding the syntax would also change
+  server-side Markdown import, so it is deferred to a separate change.
 - **FR-008**: The color popover's highlight grid MUST keep working as it does
   today.
 - **FR-009**: Existing documents MUST render and round-trip as before. The

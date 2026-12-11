@@ -35,3 +35,15 @@
 - **Decision**: `IconHighlight` from `@tabler/icons-react`.
 - **Rationale**: Tabler is already the icon set, and this is its
   highlighter-pen glyph.
+
+## Decision 5: Plain-text Markdown paste of `==text==` (Codex review)
+
+- **Finding**: `MarkdownClipboard` converts plain-text pastes with
+  `markdownToHtml` (marked). Marked has no `==` syntax, and Tiptap paste
+  rules don't run on that path, so `==word==` stays literal.
+- **Decision**: Out of scope. This already happens on `main`. The fix
+  belongs in the shared Markdown converter, which server-side Markdown
+  import also uses, so the change would reach beyond the editor UI
+  (constitution III).
+- **Follow-up**: Add a marked inline extension for `==text==` that emits the
+  Yellow palette `<mark>`, as its own change.
