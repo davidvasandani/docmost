@@ -31,10 +31,26 @@ export const HighlightButton: FC<HighlightButtonProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const isActive = useEditorState({
+  const highlightState = useEditorState({
     editor,
-    selector: (ctx) => !!ctx.editor?.isActive("highlight"),
+    selector: (ctx) => {
+      if (!ctx.editor || ctx.editor.isDestroyed) {
+        return { isActive: false, canToggle: false };
+      }
+      // Editors without the Highlight extension (e.g. the static editor)
+      // have no such command; treat it as unavailable.
+      const can = ctx.editor.can();
+      return {
+        isActive: ctx.editor.isActive("highlight"),
+        // Dry run: false where no part of the selection can take the mark,
+        // e.g. inside a code block or an inline code span.
+        canToggle:
+          typeof can.toggleDefaultHighlight === "function" &&
+          can.toggleDefaultHighlight(),
+      };
+    },
   });
+  const isActive = !!highlightState?.isActive;
 
   return (
     <Tooltip
@@ -48,7 +64,7 @@ export const HighlightButton: FC<HighlightButtonProps> = ({
         size="md"
         aria-label={t("Highlight")}
         aria-pressed={!!isActive}
-        disabled={disabled}
+        disabled={disabled || !highlightState?.canToggle}
         className={clsx(
           className,
           activeClassName && { [activeClassName]: isActive },

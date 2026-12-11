@@ -100,3 +100,17 @@ it("removes a highlight of any color", async () => {
   expect(highlightAttrs(editor)).toEqual([]);
   expect(button.getAttribute("aria-pressed")).toBe("false");
 });
+
+it.each([
+  ["a code block", "<pre><code>const a = 1;</code></pre>", { from: 1, to: 6 }],
+  [
+    "an inline code span",
+    "<p><code>inline</code> text</p>",
+    { from: 1, to: 7 },
+  ],
+])("is disabled inside %s", async (_case, content, selection) => {
+  const { editor, button } = await setup(content, selection);
+
+  expect(button.hasAttribute("disabled")).toBe(true);
+  expect(editor.can().toggleDefaultHighlight()).toBe(false);
+});
